@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#E9EFE2">
+<title>Pustaka — Baca Novel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{--bg:#E9EFE2;--surface:#FBFCF7;--ink:#1D2A27;--text:#1D2A27;--text2:rgba(29,42,39,.78);--text3:rgba(29,42,39,.64);--line:rgba(29,42,39,.16);--brand:#1F7A5A;--acc:#1F7A5A;--mint:#1F7A5A;--sun:#F2B134;--danger:#B3261E;--display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;--serif:'Literata',Georgia,'Times New Roman',serif}
+.reader-shell.theme-light{--bg:#FAFAF6;--surface:#fff;--text:#1D2A27;--text2:rgba(29,42,39,.8);--text3:rgba(29,42,39,.64);--line:rgba(29,42,39,.15);--acc:#1F7A5A;--mint:#1F7A5A}
+.reader-shell.theme-sepia{--bg:#F1E5CE;--surface:#F8EFDC;--text:#3A2D1C;--text2:rgba(58,45,28,.82);--text3:rgba(58,45,28,.66);--line:rgba(58,45,28,.2);--acc:#8A5A1E;--mint:#6B7A22}
+.reader-shell.theme-dark{--bg:#151A19;--surface:#1F2625;--text:#E9EEEA;--text2:rgba(233,238,234,.82);--text3:rgba(233,238,234,.64);--line:rgba(233,238,234,.2);--acc:#6FD0A6;--mint:#6FD0A6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--display);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body[data-theme=app]{background:#E9EFE2}
+body[data-theme=editor]{--bg:#DCE8EE;background:#DCE8EE}
+body[data-theme=light]{background:#FAFAF6}
+body[data-theme=sepia]{background:#F1E5CE}
+body[data-theme=dark]{background:#151A19}
+#app,#appGhost{max-width:720px;margin:0 auto;min-height:100vh;padding:0 18px calc(48px + env(safe-area-inset-bottom))}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+input,textarea{font-family:inherit}
+.ic{width:20px;height:20px;flex-shrink:0}
+::selection{background:rgba(242,177,52,.55)}
+:is(button,input,textarea):focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.btn-primary,.icon-btn{transition:transform .08s,box-shadow .08s}.btn-primary:active:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}button:active{opacity:.85}}
+
+/* ===== bar atas & judul ===== */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 0 12px;background:var(--bg)}
+.topbar h1{font-weight:700;font-size:20px;margin:0;flex:1;letter-spacing:-.01em}
+.topbar .back,.dots-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1.5px solid var(--ink);color:var(--ink)}
+.lib-top{padding-top:calc(14px + env(safe-area-inset-top));display:flex}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:20px 0 4px}
+.hero h1{font-size:46px;font-weight:800;letter-spacing:-.035em;margin:0;line-height:1}
+.hero p{margin:8px 0 0;color:var(--text2);font-size:15px}
+.hero-actions{display:flex;gap:8px;flex-shrink:0;padding-bottom:4px}
+.search-wrap{display:flex;align-items:center;gap:10px;margin-top:20px;padding:0 16px;height:50px;border-radius:14px;background:var(--surface);border:1.5px solid var(--ink);color:var(--text3)}
+.search-wrap input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:var(--text);font-size:16px}
+.search-wrap input::placeholder{color:var(--text3)}
+.search-wrap:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+
+/* ===== tombol ===== */
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 18px;border-radius:14px;font-weight:700;font-size:15.5px;color:#fff;background:var(--brand);border:1.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.btn-text{display:inline-flex;align-items:center;gap:6px;color:var(--brand);font-weight:700;font-size:14px}
+.btn-text .ic{width:16px;height:16px}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--surface);color:var(--ink);border:1.5px solid var(--ink)}
+.icon-btn.small{width:34px;height:34px}
+.icon-btn.small .ic{width:18px;height:18px}
+
+/* ===== rak buku ===== */
+.shelf{display:flex;flex-direction:column;padding:12px 0}
+.shelf.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;padding:20px 0 8px}
+@media (min-width:560px){.shelf.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.book{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:2px}
+.book .cover{width:100%;height:auto;aspect-ratio:2/3;margin-bottom:10px;font-size:56px}
+.book .bt{font-weight:700;font-size:16.5px;line-height:1.25;letter-spacing:-.01em}
+.book .bm{font-size:13px;color:var(--text3);line-height:1.4}
+.bbar{display:block;height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}
+.bbar i{display:block;height:100%;background:var(--brand);border-radius:6px}
+.cover{position:relative;width:50px;height:75px;flex-shrink:0;display:grid;place-items:center;border-radius:4px 10px 10px 4px;font-weight:800;font-size:24px;color:#fff;background:var(--c);border:1.5px solid var(--ink);box-shadow:inset 6px 0 0 rgba(0,0,0,.16),3px 3px 0 var(--ink)}
+.cover::after{content:"";position:absolute;inset:5px 5px 5px 10px;border:1.5px solid rgba(255,255,255,.55);border-radius:3px;pointer-events:none}
+.cover.has-img{background:none;overflow:hidden}
+.cover.has-img::after{display:none}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.cover.big{width:96px;height:144px;font-size:42px}
+.progress-mini{display:flex;align-items:center;gap:10px;margin-top:12px}
+.progress-mini .bar{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.progress-mini .fill{display:block;height:100%;border-radius:6px;background:var(--brand)}
+.progress-mini span{font-size:12px;color:var(--text3);white-space:nowrap}
+.empty-state{padding:48px 20px;text-align:center;color:var(--text2)}
+.empty-state .glyph{width:72px;height:72px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;color:var(--ink);background:var(--sun);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.empty-state .glyph .ic{width:30px;height:30px}
+.empty-state h3{font-size:22px;font-weight:800;color:var(--text);margin:0 0 8px;letter-spacing:-.02em}
+.empty-state p{font-size:15px;line-height:1.55;margin:0 auto 22px;max-width:30ch}
+
+/* ===== lanjut baca ===== */
+.resume{display:flex;align-items:center;gap:16px;width:100%;margin-top:22px;padding:16px;border-radius:18px;text-align:left;color:var(--ink);background:var(--sun);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.resume .cover{width:64px;height:96px;font-size:28px}
+.resume .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.resume .eyebrow{font-size:13px;font-weight:700}
+.resume .rt{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.resume .rs{font-size:13px;color:rgba(29,42,39,.82)}
+.resume .progress-mini{margin-top:8px}
+.resume .progress-mini .bar{background:rgba(29,42,39,.2)}
+.resume .progress-mini .fill{background:var(--ink)}
+.resume .play{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:var(--sun);background:var(--ink)}
+
+/* ===== form ===== */
+
+/* ===== detail novel / volume ===== */
+.novel-header{padding:8px 0 6px}
+.nh-top{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.novel-header h1{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.025em;margin:0 0 8px}
+.novel-header .author{color:var(--text2);font-size:14px;line-height:1.5;margin:0}
+.novel-header .synopsis{font-family:var(--serif);font-size:15.5px;line-height:1.7;color:var(--text2);margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.novel-header .synopsis.open{display:block}
+.header-actions{display:flex;gap:10px;align-items:center;margin-top:18px}
+.header-actions .btn-primary{flex:1;width:auto}
+.chapter-section-title{display:flex;align-items:baseline;justify-content:space-between;padding:30px 0 8px;border-bottom:2px solid var(--ink)}
+.chapter-section-title h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0}
+.cs-actions{display:flex;gap:18px;align-items:center}
+.chapter-list{display:flex;flex-direction:column}
+.chapter-row{display:flex;align-items:center;gap:14px;width:100%;padding:15px 6px;border-bottom:1px solid var(--line);text-align:left}
+.chapter-row .num{font-weight:800;font-size:20px;color:var(--brand);width:30px;flex-shrink:0;text-align:center}
+.chapter-row .ctitle{flex:1;min-width:0}
+.chapter-row .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16.5px;font-weight:600;line-height:1.3}
+.chapter-row .m{display:block;font-size:12.5px;color:var(--text3);margin-top:4px}
+.chapter-row .m .ok{color:var(--brand);font-weight:600}
+.chapter-row .m .cur{color:var(--ink);font-weight:700}
+.chapter-row>.ic{color:var(--text3);width:18px;height:18px}
+.chapter-row.current{background:rgba(242,177,52,.3);border-radius:12px;border-bottom-color:transparent}
+
+/* ===== pembaca ===== */
+.reader-shell{min-height:100vh;display:flex;flex-direction:column;margin:0 -18px;background:var(--bg);color:var(--text)}
+.reader-top{position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.reader-top button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text);border:1.5px solid var(--text)}
+.reader-top .rtitle{flex:1;min-width:0;font-size:15px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader-top .rtitle small{display:block;font-size:11.5px;font-weight:500;color:var(--text3);overflow:hidden;text-overflow:ellipsis}
+.reader-top .aa{width:auto;padding:0 16px;border-radius:999px;font-family:var(--serif);font-weight:600;font-size:16px}
+.rprog{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
+.rprog i{display:block;height:100%;width:0;background:var(--acc)}
+.reader-settings{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:19;margin:10px 14px 0;padding:12px 14px;border-radius:14px;display:none;flex-direction:column;align-items:stretch;gap:12px;background:var(--surface);border:1.5px solid var(--text)}
+.reader-settings.open{display:flex}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.font-ctrl{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text2)}
+.font-ctrl button{width:38px;height:38px;border-radius:50%;font-size:14px;font-weight:700;border:1.5px solid var(--text);color:var(--text)}
+.theme-ctrl{display:flex;gap:10px}
+.theme-ctrl button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--text)}
+.theme-ctrl button.active{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--acc)}
+.t-light{background:#FAFAF6}.t-sepia{background:#F1E5CE}.t-dark{background:#151A19}
+.seg{display:flex;border-radius:999px;border:1.5px solid var(--text);overflow:hidden}
+.seg button{padding:7px 14px;font-size:13px;font-weight:600;color:var(--text2)}
+.seg button.on{background:var(--text);color:var(--bg)}
+.reader-content{flex:1;padding:32px 24px 28px;font-family:var(--serif);color:var(--text);max-width:40rem;margin:0 auto;width:100%}
+.reader-content.ff-sans{font-family:var(--display)}
+.reader-content h2{font-family:var(--display);font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.025em;margin:0 0 26px}
+.reader-content p{margin:0 0 1.15em;line-height:inherit}
+.reader-nav{position:sticky;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;background:var(--bg);border-top:1px solid var(--line)}
+.reader-nav button{flex:1;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:14.5px;color:var(--text);border:1.5px solid var(--text)}
+.reader-nav button:disabled{opacity:.35}
+.reader-nav .primary-nav{color:#fff;background:var(--brand);border-color:var(--brand)}
+.reader-shell.theme-dark .reader-nav .primary-nav{color:#10201A;background:var(--acc);border-color:var(--acc)}
+.nav-pos{font-size:13px;color:var(--text2);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.reader-top,.reader-nav,.reader-settings{transition:transform .3s,opacity .25s}
+.reader-shell.hide-ui .reader-top{transform:translateY(-100%)}
+.reader-shell.hide-ui .reader-nav{transform:translateY(100%)}
+.reader-shell.hide-ui .reader-settings{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.reader-top,.reader-nav,.reader-settings{transition:none}}
+#app.is-reader,#appGhost.is-reader{padding-bottom:0}
+.ghost-wrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;will-change:transform}
+html[data-x] #app{position:relative;z-index:2}
+html[data-x=down] #appGhost .reader-shell{box-shadow:0 -10px 36px rgba(0,0,0,.22)}
+
+/* ===== dialog, menu, toast ===== */
+.modal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(29,42,39,.5)}
+.modal-box{max-width:340px;width:100%;padding:22px;border-radius:18px;background:var(--surface);color:var(--ink);border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.modal-box p{font-size:16px;line-height:1.55;margin:0 0 20px}
+.modal-actions{display:flex;gap:10px}
+.modal-actions>*{flex:1;padding:13px;border-radius:12px;font-weight:700;font-size:15px;border:1.5px solid var(--ink)}
+.modal-actions .cancel{background:var(--surface);color:var(--ink)}
+.modal-actions .confirm{background:var(--danger);color:#fff}
+.drawer-root{position:fixed;inset:0;z-index:70;visibility:hidden;pointer-events:none;transition:visibility 0s linear .3s}
+.drawer-root.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.drawer-scrim{position:absolute;inset:0;background:rgba(29,42,39,.45);opacity:0;transition:opacity .25s}
+.drawer-root.open .drawer-scrim{opacity:1}
+.drawer{position:absolute;left:0;top:0;bottom:0;width:min(82vw,320px);padding:calc(18px + env(safe-area-inset-top)) 14px 14px;display:flex;flex-direction:column;gap:8px;background:var(--surface);border-right:2px solid var(--ink);transform:translateX(-100%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.drawer-root.open .drawer{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px 8px;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.mode-opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border-radius:14px;text-align:left;border:1.5px solid transparent}
+.mode-opt.on{background:rgba(242,177,52,.35);border-color:var(--ink)}
+.mode-opt .mo-t{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.mode-opt b{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mode-opt small{font-size:13px;line-height:1.4;color:var(--text2)}
+.mode-opt>.ic:last-child{color:var(--brand)}
+@media (prefers-reduced-motion:reduce){.drawer,.drawer-scrim{transition:none}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-align:center;box-shadow:3px 3px 0 var(--sun)}
+/* ===== tema aplikasi (skin) ===== */
+.drawer{overflow-y:auto}
+.drawer-sub{padding:14px 8px 4px;font-size:13px;font-weight:700;color:var(--text3)}
+.swatch{width:30px;height:30px;border-radius:10px;flex-shrink:0;border:1.5px solid var(--line)}
+.sw-klasik{background:linear-gradient(135deg,#E9EFE2 50%,#1F7A5A 50%)}
+.sw-dark{background:linear-gradient(135deg,#151A19 50%,#6FD0A6 50%)}
+
+/* --- gelap polos --- */
+body[data-skin=dark][data-theme]{--bg:#121615;--surface:#1C2321;--ink:#E7EDE9;--text:#E7EDE9;--text2:rgba(231,237,233,.8);--text3:rgba(231,237,233,.62);--line:rgba(231,237,233,.16);--brand:#2F9E77;--acc:#6FD0A6;--mint:#6FD0A6;--sun:#E3A93A;--danger:#FF8A80;background:#121615}
+body[data-skin=dark] :is(.back,.dots-btn,.search-wrap,.btn-primary,.icon-btn,.modal-box,.modal-actions>*,.cover,.drawer,.resume,.empty-state .glyph){border-color:var(--line)}
+body[data-skin=dark] :is(.btn-primary,.resume,.modal-box,.empty-state .glyph){box-shadow:none}
+body[data-skin=dark] .cover{box-shadow:inset 6px 0 0 rgba(0,0,0,.22)}
+body[data-skin=dark] .chapter-section-title{border-bottom-color:var(--line)}
+body[data-skin=dark] :is(.resume,.empty-state .glyph){color:#1D2A27}
+body[data-skin=dark] .resume .rs{color:rgba(29,42,39,.85)}
+body[data-skin=dark] .resume .play{background:#1D2A27;color:var(--sun)}
+body[data-skin=dark] .resume .progress-mini .bar{background:rgba(29,42,39,.22)}
+body[data-skin=dark] .resume .progress-mini .fill{background:#1D2A27}
+body[data-skin=dark] .toast{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:none}
+body[data-skin=dark] :is(.modal-overlay,.drawer-scrim){background:rgba(0,0,0,.62)}
+body[data-skin=dark] .chapter-row.current{background:rgba(227,169,58,.16)}
+body[data-skin=dark] .mode-opt.on{background:rgba(111,208,166,.14);border-color:var(--acc)}
+body[data-skin=dark] .chapter-row .m .cur{color:var(--sun)}
+
+/* --- liquid glass (gelap & terang) --- */
+body[data-skin^=glass]::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 45% at 8% -5%,var(--glow1),transparent 65%),radial-gradient(55% 40% at 105% 28%,var(--glow2),transparent 65%),radial-gradient(80% 50% at 40% 110%,var(--glow3),transparent 65%)}
+body[data-skin^=glass] :is(.topbar,.back,.dots-btn,.search-wrap,.icon-btn,.novel-header,.chapter-row,.modal-box,.drawer,.resume){color:var(--text);background:linear-gradient(150deg,var(--fill1),var(--fill2));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi),0 14px 32px -18px var(--sh)}
+body[data-skin^=glass] .topbar{top:calc(10px + env(safe-area-inset-top));margin-top:calc(10px + env(safe-area-inset-top));padding:8px 16px 8px 8px;border-radius:26px}
+body[data-skin^=glass] .back,body[data-skin^=glass] .dots-btn{box-shadow:inset 0 1px 0 var(--hi)}
+body[data-skin^=glass] .search-wrap{border-radius:18px}
+body[data-skin^=glass] .search-wrap:focus-within{outline:0;box-shadow:inset 0 1px 0 var(--hi),0 0 0 2px var(--acc)}
+body[data-skin^=glass] .chapter-row{border-radius:20px;padding:12px 14px;margin-bottom:10px}
+body[data-skin^=glass] .chapter-row.current{box-shadow:inset 0 1px 0 var(--hi),0 0 0 1.5px color-mix(in srgb,var(--mint) 55%,transparent)}
+body[data-skin^=glass] .chapter-row .m .cur{color:var(--acc)}
+body[data-skin^=glass] .chapter-row .m .ok,body[data-skin^=glass] .chapter-row .num{color:var(--mint)}
+body[data-skin^=glass] .novel-header{margin-top:12px;padding:22px;border-radius:28px}
+body[data-skin^=glass] .chapter-section-title{border-bottom:0}
+body[data-skin^=glass] .btn-primary{border:0;border-radius:18px;color:#fff;background:linear-gradient(180deg,var(--brand),color-mix(in srgb,var(--brand) 70%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 28px -12px color-mix(in srgb,var(--brand) 85%,transparent)}
+body[data-skin^=glass] .cover{border:0;border-radius:12px;background:linear-gradient(155deg,var(--c),color-mix(in srgb,var(--c) 45%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 3px 0 0 rgba(255,255,255,.12),0 8px 16px -8px rgba(0,0,0,.6)}
+body[data-skin^=glass] .cover::after{display:none}
+body[data-skin^=glass] .cover.has-img{background:none}
+body[data-skin^=glass] .resume{border-radius:28px;background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 30%,transparent),color-mix(in srgb,var(--mint) 9%,transparent) 60%,var(--fill2))}
+body[data-skin^=glass] .resume .eyebrow{color:var(--mint)}
+body[data-skin^=glass] .resume .rs{color:var(--text2)}
+body[data-skin^=glass] .resume .play{color:#fff;background:linear-gradient(180deg,var(--brand),color-mix(in srgb,var(--brand) 70%,#000))}
+body[data-skin^=glass] .resume .progress-mini .bar{background:var(--line)}
+body[data-skin^=glass] .resume .progress-mini .fill,body[data-skin^=glass] .progress-mini .fill{background:linear-gradient(90deg,var(--acc),var(--mint))}
+body[data-skin^=glass] .empty-state .glyph{color:var(--acc);background:var(--fill1);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi)}
+body[data-skin^=glass] .modal-box{border-radius:28px}
+body[data-skin^=glass] .modal-actions>*{border-radius:16px;border-color:var(--line)}
+body[data-skin^=glass] .modal-actions .cancel{background:var(--fill1);color:var(--text)}
+body[data-skin^=glass] :is(.modal-overlay,.drawer-scrim){background:rgba(3,6,12,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body[data-skin^=glass] .drawer{left:12px;top:calc(12px + env(safe-area-inset-top));bottom:12px;border-radius:28px;transform:translateX(calc(-100% - 24px))}
+body[data-skin^=glass] .mode-opt.on{background:var(--fill1);border-color:var(--line)}
+body[data-skin^=glass] .mode-opt>.ic:last-child{color:var(--mint)}
+body[data-skin^=glass] .toast{background:rgba(20,28,46,.9);color:#F4F6FB;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+/* --- liquid glass asli (refraksi SVG + sorotan spekular, berat di GPU) --- */
+body[data-skin=glass-real-dark][data-theme]{--bg:#04060C;--surface:#121A2C;--ink:#F4F6FB;--text:#F6F8FD;--text2:rgba(232,237,250,.8);--text3:rgba(220,228,246,.64);--line:rgba(255,255,255,.18);--brand:#4A7DF0;--acc:#8DB6FF;--mint:#62F0D8;--sun:#62F0D8;--danger:#FF9B8F;--fill1:rgba(255,255,255,.12);--fill2:rgba(255,255,255,.035);--hi:rgba(255,255,255,.34);--sh:rgba(0,0,0,.6);--orb1:rgba(60,110,255,.62);--orb2:rgba(255,80,170,.4);--orb3:rgba(30,220,190,.42);--lgb:1.14;background:#04060C}
+body[data-skin=glass-real-light][data-theme]{--bg:#E6EDFA;--surface:#fff;--ink:#141A2B;--text:#141A2B;--text2:rgba(24,32,54,.78);--text3:rgba(36,46,72,.64);--line:rgba(60,80,130,.2);--brand:#2D5BD1;--acc:#2D5BD1;--mint:#0E7C72;--sun:#0E7C72;--danger:#B4372B;--fill1:rgba(255,255,255,.55);--fill2:rgba(255,255,255,.18);--hi:rgba(255,255,255,.95);--sh:rgba(40,60,120,.32);--orb1:rgba(80,130,255,.5);--orb2:rgba(255,120,190,.38);--orb3:rgba(60,215,190,.4);--lgb:1.05;background:#E6EDFA}
+body[data-skin^=glass-real]::before{inset:-15%;background:radial-gradient(38% 32% at 18% 12%,var(--orb1),transparent 70%),radial-gradient(34% 30% at 88% 38%,var(--orb3),transparent 70%),radial-gradient(40% 34% at 40% 92%,var(--orb2),transparent 70%);animation:lgdrift 26s ease-in-out infinite alternate;will-change:transform}
+body[data-skin^=glass-real]::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(28% 26% at 75% 8%,var(--orb2),transparent 70%),radial-gradient(30% 28% at 8% 62%,var(--orb3),transparent 70%),radial-gradient(26% 24% at 92% 88%,var(--orb1),transparent 70%);opacity:.8}
+@keyframes lgdrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-4%,3%,0) scale(1.14)}100%{transform:translate3d(3%,-4%,0) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){body[data-skin^=glass-real]::before{animation:none}}
+body[data-skin^=glass-real] :is(.topbar,.back,.dots-btn,.search-wrap,.icon-btn,.novel-header,.chapter-row,.modal-box,.drawer,.resume){-webkit-backdrop-filter:blur(2.5px) saturate(1.8) brightness(var(--lgb));backdrop-filter:blur(2.5px) saturate(1.8) brightness(var(--lgb));background:linear-gradient(135deg,var(--fill1),var(--fill2) 55%,var(--fill1));border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 2px 2px 1.5px -1px var(--hi),inset -2px -2px 1.5px -1px rgba(255,255,255,.4),inset 0 0 26px rgba(255,255,255,.07),0 18px 40px -14px var(--sh),0 2px 6px rgba(0,0,0,.12)}
+body[data-skin=glass-real-light] :is(.topbar,.back,.dots-btn,.search-wrap,.icon-btn,.novel-header,.chapter-row,.modal-box,.drawer,.resume){box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 2px 2px 1.5px -1px #fff,inset -2px -2px 1.5px -1px rgba(255,255,255,.8),inset 0 -1px 0 rgba(30,50,110,.06),0 18px 40px -14px var(--sh),0 2px 6px rgba(30,50,110,.08)}
+body[data-skin^=glass-real] [data-lg]{isolation:isolate}
+body[data-skin^=glass-real] [data-lg]:not(.topbar):not(.drawer){position:relative}
+body[data-skin^=glass-real] [data-lg]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(190px circle at var(--lx,22%) var(--ly,0%),rgba(255,255,255,.34),rgba(255,255,255,.08) 45%,transparent 70%);opacity:.9}
+body[data-skin=glass-real-light] [data-lg]::after{background:radial-gradient(190px circle at var(--lx,22%) var(--ly,0%),rgba(255,255,255,.75),rgba(255,255,255,.2) 45%,transparent 70%)}
+body[data-skin^=glass-real] .resume{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 34%,transparent),color-mix(in srgb,var(--mint) 10%,transparent) 55%,var(--fill1))}
+body[data-skin^=glass-real] .btn-primary{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 2px 2px 2px -1px rgba(255,255,255,.8),inset -2px -2px 2px -1px rgba(0,0,0,.25),0 16px 30px -12px color-mix(in srgb,var(--brand) 90%,transparent)}
+body[data-skin^=glass-real] .cover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 2px 2px 2px -1px rgba(255,255,255,.6),0 12px 22px -10px rgba(0,0,0,.6)}
+body[data-skin^=glass-real] .toast{background:rgba(255,255,255,.14);color:var(--text);-webkit-backdrop-filter:blur(8px) saturate(1.8);backdrop-filter:blur(8px) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 14px 30px -10px rgba(0,0,0,.5)}
+body[data-skin=glass-real-light] .toast{background:rgba(20,26,43,.78);color:#fff}
+.sw-glass-real-dark{background:radial-gradient(circle at 30% 28%,#d3e2ff,#3b66e0 42%,#070d24)}
+.sw-glass-real-light{background:radial-gradient(circle at 30% 28%,#fff,#bcd0fa 50%,#8fb0f5)}
+/* perbaikan: efek putih saat ditekan (opacity/transform pada elemen ber-backdrop-filter bikin kedip) */
+body[data-skin^=glass] button:active{opacity:1}
+body[data-skin^=glass] :is(.btn-primary):active{transform:none}
+body[data-skin^=glass-real] [data-lg]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body[data-skin^=glass-real] [data-lg]:active::after{opacity:0}
+body .mode-opt.danger>.ic:last-child{color:var(--danger)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+(function(){
+  var SPINE_COLORS = ["#3E5641","#A9834B","#8B4A3D","#4A5A73","#6B4E71"];
+  var THEMES = ["light","sepia","dark"], LINE_HEIGHTS = [1.6,1.85,2.1];
+
+  function normPrefs(p){
+    p = (p && typeof p==="object") ? p : {};
+    var fs = Number(p.fontSize), lh = Number(p.lh);
+    return {
+      fontSize: (isFinite(fs) && fs>=13 && fs<=24) ? Math.round(fs) : 17,
+      theme: THEMES.indexOf(p.theme)>-1 ? p.theme : "light",
+      font: p.font==="sans" ? "sans" : "serif",
+      lh: LINE_HEIGHTS.indexOf(lh)>-1 ? lh : 1.85,
+      skin: typeof p.skin==="string" ? p.skin : "klasik"
+    };
+  }
+
+  var state = {
+    view:"library",
+    novels:[],
+    search:"",
+    currentNovelId:null,
+    currentChapterId:null,
+    currentVolumeId:null,
+    readerPrefs:normPrefs(null),
+    confirmDialog:null,
+    settingsOpen:false,
+    chSort:"asc",
+    deferBody:false,
+    loaded:false
+  };
+
+  var scrollSaveTimer = null;
+  var restoringScroll = false;
+
+  var hasClaudeStorage = (typeof window.storage !== "undefined") && window.storage && typeof window.storage.get === "function";
+
+  async function storageGet(key){
+    if(hasClaudeStorage){
+      try{
+        var r = await window.storage.get(key, false);
+        return r ? r.value : null;
+      }catch(e){ return null; }
+    }
+    try{ return window.localStorage.getItem(key); }catch(e){ return null; }
+  }
+
+  async function storageSet(key, value){
+    if(hasClaudeStorage){
+      try{ await window.storage.set(key, value, false); return true; }catch(e){ return false; }
+    }
+    try{ window.localStorage.setItem(key, value); return true; }catch(e){ return false; }
+  }
+
+  var app = document.getElementById("app");
+  var ICP = {
+    back:'<path d="M15 18l-6-6 6-6"/>', left:'<path d="M15 18l-6-6 6-6"/>', right:'<path d="M9 18l6-6-6-6"/>',
+    book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+    upload:'<path d="M12 15V3m0 0L8 7m4-4l4 4"/><path d="M4 21h16"/>',
+    sort:'<path d="M7 4v16m0 0l-3-3m3 3l3-3M17 20V4m0 0l-3 3m3-3l3 3"/>',
+    close:'<path d="M18 6L6 18M6 6l12 12"/>',
+    trash:'<path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+    check:'<path d="M20 6L9 17l-5-5"/>',
+    dots:'<circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/>'
+  };
+  function ic(n){ return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICP[n]+'</svg>'; }
+  var PALETTE = ["#2E7D5B","#D4521F","#C23D69","#2F76A6","#7357A3","#5C7A1F"];
+  function colorFor(n){ var h=0,s=n.id||""; for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return PALETTE[h%PALETTE.length]; }
+
+  function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+
+  function escapeHtml(s){
+    return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function firstChar(s){ var a = Array.from(String(s||"").trim()); return (a[0]||"?").toUpperCase(); }
+
+  function wordCount(text){
+    var t = (text||"").trim();
+    if(!t) return 0;
+    return t.split(/\s+/).filter(Boolean).length;
+  }
+
+  function readTime(text){
+    var w = wordCount(text);
+    return Math.max(1, Math.round(w/200));
+  }
+
+  function findNovel(id){
+    for(var i=0;i<state.novels.length;i++) if(state.novels[i].id===id) return state.novels[i];
+    return null;
+  }
+
+  // ---------------- storage ----------------
+  function idClean(x){ return String(x==null?"":x).replace(/[^A-Za-z0-9_-]/g,""); }
+  function migrateNovels(list){
+    list = list.filter(function(n){ return n && typeof n==="object"; });
+    list.forEach(function(n){
+      if(!Array.isArray(n.volumes)){
+        var chs = Array.isArray(n.chapters) ? n.chapters : [];
+        n.volumes = chs.length ? [{id:uid(), title:"Volume 1", order:1, chapters:chs, createdAt:n.createdAt||Date.now()}] : [];
+      }
+      delete n.chapters;
+      n.id = idClean(n.id) || uid();
+      n.title = String(n.title||""); n.author = String(n.author||"") || "Tanpa nama"; n.synopsis = String(n.synopsis||""); delete n.genre;
+      n.lastReadChapterId = idClean(n.lastReadChapterId) || null;
+      n.volumes = n.volumes.filter(function(v){ return v && typeof v==="object"; });
+      n.volumes.forEach(function(v,i){
+        v.id = idClean(v.id) || uid();
+        v.title = String(v.title||("Volume "+(i+1)));
+        v.order = Number(v.order) || (i+1);
+        v.chapters = Array.isArray(v.chapters) ? v.chapters.filter(function(c){ return c && typeof c==="object"; }) : [];
+        v.chapters.forEach(function(c,j){
+          delete c.image;
+          c.id = idClean(c.id) || uid();
+          c.title = String(c.title||("Bab "+(j+1)));
+          c.content = String(c.content||"");
+          c.order = Number(c.order) || (j+1);
+          c.scrollPos = Math.min(1, Math.max(0, Number(c.scrollPos)||0));
+        });
+      });
+    });
+    return list;
+  }
+
+  async function loadData(){
+    var raw = null;
+    try{
+      raw = await storageGet("novels-data");
+      state.novels = raw ? migrateNovels(JSON.parse(raw)) : [];
+      if(raw) saveNovels();
+    }catch(e){
+      state.novels = [];
+      if(raw){
+        // jangan hilangkan data yang gagal dibaca: simpan salinannya dulu
+        await storageSet("novels-data-corrupt", raw);
+        toast("Data lama tidak terbaca. Salinannya disimpan terpisah.");
+      }
+    }
+    try{
+      var prefRaw = await storageGet("reader-prefs");
+      if(prefRaw) state.readerPrefs = normPrefs(JSON.parse(prefRaw));
+    }catch(e){}
+    try{
+      var sessRaw = await storageGet("session-state");
+      if(sessRaw){
+        var s = JSON.parse(sessRaw);
+        var sn = findByIdIn(state.novels, s.currentNovelId);
+        var sv = sn ? findByIdIn(sn.volumes, s.currentVolumeId) : null;
+        if(s.view==="library"){
+          state.view = s.view;
+        } else if(s.view==="novelDetail" && sn){
+          state.view = s.view; state.currentNovelId = s.currentNovelId;
+        } else if(s.view==="volumeDetail" && sv){
+          state.view = s.view; state.currentNovelId = s.currentNovelId; state.currentVolumeId = s.currentVolumeId;
+        } else if(s.view==="reader" && sv && findByIdIn(sv.chapters, s.currentChapterId)){
+          state.view = "reader"; state.currentNovelId = s.currentNovelId; state.currentVolumeId = s.currentVolumeId; state.currentChapterId = s.currentChapterId;
+        }
+      }
+    }catch(e){}
+    state.loaded = true;
+    render();
+  }
+
+  function findByIdIn(list, id){
+    for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i];
+    return null;
+  }
+
+  function saveSession(){
+    storageSet("session-state", JSON.stringify({
+      view: state.view,
+      currentNovelId: state.currentNovelId,
+      currentVolumeId: state.currentVolumeId,
+      currentChapterId: state.currentChapterId
+    }));
+  }
+
+  var saveTimer = null, saveChain = Promise.resolve();
+  var MSG_FULL = "Penyimpanan penuh, perubahan mungkin tidak tersimpan. Hapus gambar atau unduh cadangan.";
+
+  // tulisan digabung (debounce) supaya scroll/edit beruntun tidak menulis ulang seluruh pustaka berkali-kali
+  function saveNovels(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(writeNovels, 300);
+  }
+
+  function writeNovels(){
+    clearTimeout(saveTimer); saveTimer = null;
+    var json = JSON.stringify(state.novels);
+    if(!hasClaudeStorage){
+      try{ window.localStorage.setItem("novels-data", json); }catch(e){ toast(MSG_FULL); }
+      return;
+    }
+    saveChain = saveChain.then(function(){ return storageSet("novels-data", json); })
+      .then(function(ok){ if(!ok) toast(MSG_FULL); });
+  }
+
+  async function savePrefs(){
+    await storageSet("reader-prefs", JSON.stringify(state.readerPrefs));
+  }
+
+  // ---------------- actions ----------------
+  // ---------------- transisi layar: lapisan hantu + transform (tanpa snapshot) ----------------
+  var xEnd = null;
+  function motionOK(){
+    return typeof Element.prototype.animate==="function" && !(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
+  }
+  function syncBody(){
+    document.body.setAttribute("data-theme", state.view==="reader" ? state.readerPrefs.theme : "app");
+    applySkin();
+  }
+  function ghostMake(z){
+    var wrap = document.createElement("div"); wrap.className = "ghost-wrap"; wrap.style.zIndex = z;
+    wrap.setAttribute("aria-hidden","true"); wrap.inert = true;
+    var g = document.createElement("div"); g.id = "appGhost"; g.className = app.className; g.innerHTML = app.innerHTML;
+    g.querySelectorAll("[id]").forEach(function(e){ e.removeAttribute("id"); });
+    wrap.appendChild(g); document.body.appendChild(wrap);
+    wrap.scrollTop = window.scrollY;
+    return wrap;
+  }
+  function xRun(kind, apply){
+    if(!motionOK()){ apply(); return; }
+    // ketukan beruntun: selesaikan transisi sebelumnya seketika (bersih), baru mulai yang baru
+    if(xEnd) xEnd();
+    var up = (kind==="enter" || kind==="next");
+    var vh = window.innerHeight, back = -Math.round(vh*0.07), de = document.documentElement;
+    var wrap = ghostMake(up ? 1 : 3), fin = false, anims = [];
+    de.setAttribute("data-x", up ? "up" : "down");
+    if(kind==="enter") state.deferBody = true;
+    apply();
+    if(state.view==="reader") app.style.clipPath = "inset("+Math.max(0, Math.round(window.scrollY))+"px 0px 0px 0px)";
+    var E = "cubic-bezier(.32,.72,0,1)", D = 600;
+    function an(el, from, to){
+      try{ var x = el.animate([{transform:"translateY("+from+"px)"},{transform:"translateY("+to+"px)"}], {duration:D, easing:E, fill:"both"}); anims.push(x); return x.finished; }
+      catch(e){ return Promise.resolve(); }
+    }
+    function done(){
+      if(fin) return; fin = true;
+      anims.forEach(function(x){ try{ x.cancel(); }catch(e){} });
+      app.style.clipPath = ""; wrap.remove();
+      if(xEnd===done){ xEnd = null; de.removeAttribute("data-x"); }
+      if(state.deferBody){ state.deferBody = false; syncBody(); }
+    }
+    xEnd = done;
+    var p1 = up ? an(app, vh, 0) : an(app, back, 0);
+    var p2 = up ? an(wrap, 0, back) : an(wrap, 0, vh);
+    Promise.all([p1,p2]).then(done, done);
+    setTimeout(done, D+500);
+  }
+
+  function markRead(){
+    var n = findNovel(state.currentNovelId);
+    if(!n || !locateChapter(n, state.currentChapterId)) return;
+    if(n.lastReadChapterId!==state.currentChapterId || !n.lastReadAt || Date.now()-n.lastReadAt>300000){
+      n.lastReadChapterId = state.currentChapterId; n.lastReadAt = Date.now(); saveNovels();
+    }
+  }
+
+  function goto(view, extra){
+    var from = state.view;
+    if(from==="reader") flushScrollPosition();
+    var kind = (view==="reader" && from!=="reader") ? "enter" : (from==="reader" && view!=="reader") ? "exit" : null;
+    function apply(){
+      state.view = view;
+      if(extra) Object.assign(state, extra);
+      if(view==="reader") markRead();
+      window.scrollTo(0,0);
+      saveSession();
+      render();
+    }
+    if(kind) xRun(kind, apply); else apply();
+  }
+
+  function findVol(n, id){ return n ? findByIdIn(n.volumes, id) : null; }
+  function allChapters(n){
+    var out = [];
+    n.volumes.forEach(function(v){ v.chapters.forEach(function(c){ out.push(c); }); });
+    return out;
+  }
+  function locateChapter(n, chId){
+    if(!n || !chId) return null;
+    for(var i=0;i<n.volumes.length;i++){
+      var c = findByIdIn(n.volumes[i].chapters, chId);
+      if(c) return {vol:n.volumes[i], ch:c};
+    }
+    return null;
+  }
+  function volWords(v){ return v.chapters.reduce(function(s,c){ return s+wordCount(c.content); }, 0); }
+  function novelWords(n){ return n.volumes.reduce(function(s,v){ return s+volWords(v); }, 0); }
+  function seriesCoverSrc(n){ return safeImg(n.cover); }
+
+  function askConfirm(message, onConfirm, label){
+    state.confirmDialog = { message: message, onConfirm: onConfirm, label: label };
+    render();
+  }
+  function closeConfirm(){ state.confirmDialog = null; render(); }
+
+  // ---------------- render helpers ----------------
+  function adjacent(n, vol, idx, dir){
+    var j = idx+dir;
+    if(j>=0 && j<vol.chapters.length) return {vol:vol, ch:vol.chapters[j]};
+    var vi = n.volumes.indexOf(vol)+dir;
+    while(vi>=0 && vi<n.volumes.length){
+      var cs = n.volumes[vi].chapters;
+      if(cs.length) return {vol:n.volumes[vi], ch: dir>0 ? cs[0] : cs[cs.length-1]};
+      vi += dir;
+    }
+    return null;
+  }
+
+  function navChapter(dir){
+    var n = findNovel(state.currentNovelId), v = findVol(n, state.currentVolumeId);
+    if(!v) return;
+    var idx = v.chapters.findIndex(function(c){ return c.id===state.currentChapterId; });
+    var t = adjacent(n, v, idx, dir);
+    if(!t) return;
+    flushScrollPosition();
+    function apply(){
+      state.currentVolumeId = t.vol.id; state.currentChapterId = t.ch.id;
+      n.lastReadChapterId = t.ch.id; n.lastReadAt = Date.now();
+      saveNovels();
+      saveSession();
+      window.scrollTo(0,0);
+      if(t.vol!==v) toast("Lanjut ke "+t.vol.title);
+      render();
+    }
+    xRun(dir>0 ? "next" : "prev", apply);
+  }
+
+  // ---------------- views ----------------
+  function toast(msg){
+    document.querySelectorAll(".toast").forEach(function(t){ t.remove(); });
+    var el = document.createElement("div");
+    el.className = "toast"; el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 2600);
+  }
+
+  function safeImg(s){ return (typeof s==="string" && /^data:image\//.test(s)) ? s : ""; }
+
+  function coverTag(img, color, letter, cls){
+    return '<span class="cover'+(cls?' '+cls:'')+(img?' has-img':'')+'" style="--c:'+color+'">'+
+      (img ? '<img src="'+escapeHtml(img)+'" alt="">' : escapeHtml(letter))+'</span>';
+  }
+
+  function coverHtml(n, cls){
+    return coverTag(seriesCoverSrc(n), colorFor(n), firstChar(n.title), cls);
+  }
+
+  function volCoverHtml(v, cls){
+    return coverTag(safeImg(v.cover), colorFor(v), String(v.order||"?"), cls);
+  }
+
+  function novelCardHtml(n){
+    var prog = readingProgress(n);
+    return '<button class="book" data-action="open-novel" data-id="'+n.id+'">'+coverHtml(n)+
+      '<span class="bt">'+escapeHtml(n.title)+'</span>'+
+      '<span class="bm">'+escapeHtml(n.author)+'</span>'+
+      '<span class="bm">'+n.volumes.length+' volume, '+allChapters(n).length+' bab</span>'+
+      (prog ? '<span class="bbar"><i style="width:'+prog.pct+'%"></i></span>' : '')+
+      '</button>';
+  }
+
+  function resumeCardHtml(){
+    var best = null, loc = null;
+    state.novels.forEach(function(n){
+      var l = locateChapter(n, n.lastReadChapterId);
+      if(l && (!best || (n.lastReadAt||0)>(best.lastReadAt||0))){ best = n; loc = l; }
+    });
+    if(!best) return '';
+    var prog = readingProgress(best);
+    return '<button class="resume" data-action="open-chapter" data-novel="'+best.id+'" data-volume="'+loc.vol.id+'" data-id="'+loc.ch.id+'">'+volCoverHtml(loc.vol)+
+      '<span class="info"><span class="eyebrow">Lanjutkan membaca</span><b class="rt">'+escapeHtml(best.title)+'</b>'+
+      '<span class="rs">'+escapeHtml(loc.vol.title)+', '+escapeHtml(loc.ch.title)+', '+Math.round((loc.ch.scrollPos||0)*100)+'%</span>'+
+      '<span class="progress-mini"><span class="bar"><span class="fill" style="width:'+(prog?prog.pct:0)+'%"></span></span></span></span>'+
+      '<span class="play">'+ic('play')+'</span></button>';
+  }
+
+  var DRAWER_VIEWS = ["library","novelDetail","volumeDetail"];
+
+  var SKINS = [
+    ["klasik","Klasik","Tema yang dipakai sekarang"],
+    ["dark","Gelap Polos","Datar, tanpa efek"],
+    ["glass-real-dark","Liquid Glass Gelap","Refraksi kaca sungguhan, terbaik di Chrome"],
+    ["glass-real-light","Liquid Glass Terang","Refraksi kaca sungguhan, terbaik di Chrome"]
+  ];
+  var SKIN_META = {"klasik":"#E9EFE2","dark":"#121615","glass-real-dark":"#04060C","glass-real-light":"#E6EDFA"};
+
+  function curSkin(){
+    var k = state.readerPrefs.skin;
+    if(k==="glass-dark") k = "glass-real-dark";
+    if(k==="glass-light") k = "glass-real-light";
+    return SKIN_META[k] ? k : "klasik";
+  }
+
+  function skinListHtml(){
+    var cur = curSkin();
+    return SKINS.map(function(k){
+      var on = cur===k[0];
+      return '<button class="mode-opt'+(on ? ' on' : '')+'" data-action="set-skin" data-v="'+k[0]+'"><span class="swatch sw-'+k[0]+'"></span>'+
+        '<span class="mo-t"><b>'+k[1]+'</b><small>'+k[2]+'</small></span>'+(on ? ic('check') : '')+'</button>';
+    }).join('');
+  }
+
+  function applySkin(){
+    var k = state.view==="reader" ? "klasik" : curSkin();
+    document.body.setAttribute("data-skin", k);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute("content", SKIN_META[k]);
+    lgSync();
+  }
+
+  // ---------------- liquid glass: refraksi lewat filter SVG ----------------
+  var LG_SEL = ".topbar,.back,.dots-btn,.search-wrap,.icon-btn,.novel-header,.chapter-row,.modal-box,.drawer,.resume";
+  var lgRO = null, lgIO = null, lgSvg = null, lgDone = {}, lgCount = 0;
+  var lgRefract = /Chrom(e|ium)|Edg\//.test(navigator.userAgent) && !/iPhone|iPad|iPod/.test(navigator.userAgent);
+
+  function lgOn(){ return (document.body.getAttribute("data-skin")||"").indexOf("glass-real")===0; }
+
+  function lgRadius(v, w, h){
+    var r = parseFloat(v) || 0;
+    if(/%$/.test(v)) r = r/100*Math.min(w,h);
+    return Math.min(r, w/2, h/2);
+  }
+
+  // peta pembiasan dibuat setengah resolusi (halus, jadi 4x lebih murah) lalu diregangkan oleh feImage
+  function lgMapUrl(w, h, r, bez){
+    var W = Math.max(2, Math.ceil(w/2)), H = Math.max(2, Math.ceil(h/2)), R = r/2, B = bez/2;
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var cx = cv.getContext("2d"), img = cx.createImageData(W, H), d = img.data, i = 0;
+    for(var y=0;y<H;y++){
+      for(var x=0;x<W;x++){
+        var px = x+.5-W/2, py = y+.5-H/2;
+        var qx = Math.abs(px)-(W/2-R), qy = Math.abs(py)-(H/2-R);
+        var ox = Math.max(qx,0), oy = Math.max(qy,0), len = Math.hypot(ox,oy);
+        var dist = -(len + Math.min(Math.max(qx,qy),0) - R);
+        var nx = 0, ny = 0, m = 0;
+        if(dist<B){
+          if(qx>0 || qy>0){ nx = len ? ox/len*Math.sign(px) : 0; ny = len ? oy/len*Math.sign(py) : 0; }
+          else if(qx>qy){ nx = Math.sign(px); } else { ny = Math.sign(py); }
+          m = Math.pow(1-Math.max(0,dist)/B, 2.2);
+        }
+        d[i++] = 128 - nx*m*127; d[i++] = 128 - ny*m*127; d[i++] = 128; d[i++] = 255;
+      }
+    }
+    cx.putImageData(img, 0, 0);
+    return cv.toDataURL("image/png");
+  }
+
+  function lgFilter(w, h, r){
+    var bez = Math.max(5, Math.min(r*0.95, Math.min(w,h)/2, 22));
+    var id = "lg"+w+"x"+h+"r"+Math.round(r);
+    if(lgDone[id]) return id;
+    var NS = "http://www.w3.org/2000/svg";
+    if(!lgSvg){
+      lgSvg = document.createElementNS(NS, "svg");
+      lgSvg.setAttribute("width","0"); lgSvg.setAttribute("height","0");
+      lgSvg.setAttribute("aria-hidden","true");
+      lgSvg.style.cssText = "position:absolute;width:0;height:0;pointer-events:none";
+      lgSvg.appendChild(document.createElementNS(NS,"defs"));
+      document.body.appendChild(lgSvg);
+    }
+    function el(name, attrs){ var e = document.createElementNS(NS, name); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+    var f = el("filter", {id:id, x:0, y:0, width:w, height:h, filterUnits:"userSpaceOnUse", "color-interpolation-filters":"sRGB"});
+    var url = lgMapUrl(w, h, r, bez);
+    var fi = el("feImage", {x:0, y:0, width:w, height:h, preserveAspectRatio:"none", result:"map", href:url});
+    fi.setAttributeNS("http://www.w3.org/1999/xlink","href",url);
+    f.appendChild(fi);
+    var S = bez*2.1;
+    [["r",1,"1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"],["g",.93,"0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"],["b",.86,"0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"]].forEach(function(c){
+      f.appendChild(el("feDisplacementMap", {"in":"SourceGraphic", in2:"map", scale:(S*c[1]).toFixed(2), xChannelSelector:"R", yChannelSelector:"G", result:"d"+c[0]}));
+      f.appendChild(el("feColorMatrix", {"in":"d"+c[0], type:"matrix", values:c[2], result:"c"+c[0]}));
+    });
+    f.appendChild(el("feBlend", {"in":"cr", in2:"cg", mode:"screen", result:"rg"}));
+    f.appendChild(el("feBlend", {"in":"rg", in2:"cb", mode:"screen"}));
+    lgSvg.firstChild.appendChild(f);
+    lgDone[id] = 1; lgCount++;
+    return id;
+  }
+
+  function lgApply(node){
+    if(!lgRefract || node._lgVis===false) return;
+    var w = Math.round(node.offsetWidth), h = Math.round(node.offsetHeight);
+    if(w<8 || h<8) return;
+    var r = lgRadius(getComputedStyle(node).borderTopLeftRadius, w, h);
+    var id = lgFilter(w, h, r);
+    var v = "url(#"+id+") blur(2.5px) saturate(1.8) brightness("+(document.body.getAttribute("data-skin")==="glass-real-light" ? 1.05 : 1.14)+")";
+    if(node.style.backdropFilter!==v){ node.style.backdropFilter = v; node.style.webkitBackdropFilter = v; }
+  }
+
+  function lgClear(){
+    if(lgRO){ lgRO.disconnect(); lgRO = null; }
+    if(lgIO){ lgIO.disconnect(); lgIO = null; }
+    document.querySelectorAll("[data-lg]").forEach(function(n){
+      n.removeAttribute("data-lg"); n._lgVis = undefined;
+      n.style.backdropFilter = ""; n.style.webkitBackdropFilter = "";
+    });
+    if(lgCount>120 && lgSvg){ lgSvg.firstChild.textContent = ""; lgDone = {}; lgCount = 0; }
+  }
+
+  // filter berat hanya dipasang pada elemen yang sedang terlihat di layar
+  function lgSync(){
+    lgClear();
+    if(!lgOn()) return;
+    if(lgRefract){
+      if(typeof ResizeObserver!=="undefined") lgRO = new ResizeObserver(function(list){ list.forEach(function(e){ lgApply(e.target); }); });
+      if(typeof IntersectionObserver!=="undefined") lgIO = new IntersectionObserver(function(list){
+        list.forEach(function(e){
+          var n = e.target; n._lgVis = e.isIntersecting;
+          if(e.isIntersecting) lgApply(n); else { n.style.backdropFilter = ""; n.style.webkitBackdropFilter = ""; }
+        });
+      }, {rootMargin:"160px 0px"});
+    }
+    app.querySelectorAll(LG_SEL).forEach(function(n){
+      n.setAttribute("data-lg","1");
+      var nested = n.parentElement && n.parentElement.closest(LG_SEL);
+      if(nested){ n.style.backdropFilter = "none"; n.style.webkitBackdropFilter = "none"; return; }
+      if(lgRO) lgRO.observe(n);
+      if(lgIO) lgIO.observe(n); else lgApply(n);
+    });
+  }
+
+  // sorotan cahaya hanya mengikuti kursor (mouse/pen), tidak untuk sentuhan
+  var lgRaf = 0, lgPt = null;
+  function lgPaint(){
+    lgRaf = 0;
+    if(!lgPt) return;
+    var n = lgPt.n, r = n.getBoundingClientRect();
+    n.style.setProperty("--lx", (lgPt.x-r.left)+"px");
+    n.style.setProperty("--ly", (lgPt.y-r.top)+"px");
+  }
+  window.addEventListener("pointermove", function(e){
+    if(e.pointerType==="touch" || !lgOn()) return;
+    var n = e.target && e.target.closest ? e.target.closest("[data-lg]") : null;
+    if(!n) return;
+    lgPt = {x:e.clientX, y:e.clientY, n:n};
+    if(!lgRaf) lgRaf = requestAnimationFrame(lgPaint);
+  }, {passive:true});
+
+  function statsText(){
+    var vols = state.novels.reduce(function(s,n){ return s+n.volumes.length; }, 0);
+    var total = state.novels.reduce(function(s,n){ return s+allChapters(n).length; }, 0);
+    return state.novels.length+' novel, '+vols+' volume, '+total+' bab';
+  }
+
+  function searchHtml(){
+    return '<div class="search-wrap">'+ic('search')+'<input id="searchInput" type="text" placeholder="Cari judul atau penulis" value="'+escapeHtml(state.search)+'"></div>';
+  }
+
+  function volProgress(n, v){
+    var l = locateChapter(n, n.lastReadChapterId);
+    if(!l || l.vol.id!==v.id || v.chapters.length===0) return null;
+    var pos = v.chapters.indexOf(l.ch)+1;
+    return {pct: Math.round(pos/v.chapters.length*100), label: "Bab "+pos+" dari "+v.chapters.length};
+  }
+
+  function renderShelfOnly(){
+    var el = app.querySelector("#shelfArea");
+    if(!el) return;
+    el.innerHTML = shelfListHtml();
+    var rs = app.querySelector(".resume");
+    if(rs) rs.style.display = state.search.trim() ? "none" : "";
+  }
+
+  function readingProgress(n){
+    var loc = locateChapter(n, n.lastReadChapterId);
+    var all = allChapters(n);
+    if(!loc || all.length===0) return null;
+    var idx = all.indexOf(loc.ch)+1;
+    var label = loc.vol.title+", Bab "+(loc.vol.chapters.indexOf(loc.ch)+1);
+    if(idx===all.length && (loc.ch.scrollPos||0) > 0.9) label = "Selesai dibaca";
+    return {pct: Math.round(idx/all.length*100), label: label};
+  }
+
+  function modeDotsHtml(){
+    return '<button class="dots-btn" data-action="open-drawer" aria-haspopup="dialog" aria-label="Menu tampilan">'+ic('dots')+'</button>';
+  }
+
+  function deleteListHtml(){
+    if(!state.novels.length) return '';
+    var list = state.novels.slice().sort(function(a,b){ return a.title.localeCompare(b.title, "id"); });
+    return '<div class="drawer-sub">Hapus novel</div>'+list.map(function(n){
+      return '<button class="mode-opt danger" data-action="delete-novel" data-id="'+n.id+'"><span class="mo-t"><b>'+escapeHtml(n.title)+'</b>'+
+        '<small>'+n.volumes.length+' volume, '+allChapters(n).length+' bab</small></span>'+ic('trash')+'</button>';
+    }).join('');
+  }
+
+  function drawerHtml(){
+    return '<div class="drawer-root" id="drawerRoot"><div class="drawer-scrim" data-action="close-drawer"></div>'+
+      '<aside class="drawer" role="dialog" aria-label="Tema tampilan">'+
+        '<div class="drawer-head"><span>Tampilan</span><button class="icon-btn small" data-action="close-drawer" aria-label="Tutup">'+ic('close')+'</button></div>'+
+        '<div class="drawer-sub">Tema aplikasi</div><div id="skinList">'+skinListHtml()+'</div>'+deleteListHtml()+
+      '</aside></div>';
+  }
+
+  function shelfListHtml(){
+    var q = state.search.trim().toLowerCase();
+    var list = state.novels.filter(function(n){
+      return !q || n.title.toLowerCase().indexOf(q)>-1 || n.author.toLowerCase().indexOf(q)>-1;
+    }).sort(function(a,b){ return (b.lastReadAt||b.updatedAt||0)-(a.lastReadAt||a.updatedAt||0); });
+    if(list.length===0) return '<div class="empty-state"><div class="glyph">'+ic('search')+'</div><h3>Tidak ditemukan</h3><p>Coba kata kunci lain.</p></div>';
+    return '<div class="shelf grid">'+list.map(novelCardHtml).join('')+'</div>';
+  }
+
+  function viewLibrary(){
+    var has = state.novels.length>0;
+    var body = has
+      ? (state.search.trim() ? '' : resumeCardHtml()) + '<div id="shelfArea">'+shelfListHtml()+'</div>'
+      : '<div class="empty-state"><div class="glyph">'+ic('upload')+'</div><h3>Pustakamu masih kosong</h3>'+
+        '<p>Impor file cadangan (.json) untuk mulai membaca novelmu.</p>'+
+        '<button class="btn-primary" data-action="trigger-import" style="max-width:220px;margin:0 auto;">'+ic('upload')+'Impor cadangan</button></div>';
+    return '<div class="lib-top">'+modeDotsHtml()+'</div>'+
+      '<div class="hero"><div><h1>Pustaka</h1><p>'+(has ? statsText() : 'Perpustakaan pribadimu')+'</p></div>'+
+        '<div class="hero-actions"><button class="icon-btn" data-action="trigger-import" aria-label="Impor cadangan">'+ic('upload')+'</button></div></div>'+
+      '<input type="file" id="importFile" accept="application/json,.json" hidden>'+
+      (has ? searchHtml() : '')+body;
+  }
+
+  function volumeCardHtml(n, v){
+    var prog = volProgress(n, v);
+    return '<button class="book" data-action="open-volume" data-novel="'+n.id+'" data-id="'+v.id+'">'+volCoverHtml(v)+
+      '<span class="bt">'+escapeHtml(v.title)+'</span>'+
+      '<span class="bm">'+v.chapters.length+' bab, '+volWords(v).toLocaleString("id-ID")+' kata</span>'+
+      (prog ? '<span class="bbar"><i style="width:'+prog.pct+'%"></i></span>' : '')+'</button>';
+  }
+
+  function chapterRowsHtml(n, v){
+    var l = locateChapter(n, n.lastReadChapterId);
+    var lastIdx = (l && l.vol.id===v.id) ? v.chapters.indexOf(l.ch) : -1;
+    var list = v.chapters.map(function(c,i){ return {c:c, i:i}; });
+    if(state.chSort==="desc") list.reverse();
+    return list.map(function(x){
+      var c = x.c, i = x.i, st = "";
+      if(i<lastIdx) st = '<span class="ok">Selesai</span>';
+      else if(i===lastIdx) st = '<span class="cur">Dibaca '+Math.round((c.scrollPos||0)*100)+'%</span>';
+      return '<button class="chapter-row'+(i===lastIdx ? ' current' : '')+'" data-action="open-chapter" data-novel="'+n.id+'" data-volume="'+v.id+'" data-id="'+c.id+'">'+
+        '<span class="num">'+(i+1)+'</span>'+
+        '<span class="ctitle"><span class="t">'+escapeHtml(c.title)+'</span><span class="m">'+wordCount(c.content).toLocaleString("id-ID")+' kata, ± '+readTime(c.content)+' mnt'+(st ? ', '+st : '')+'</span></span>'+
+        ic('right')+'</button>';
+    }).join('');
+  }
+
+  function chapterSectionHtml(n, v){
+    if(v.chapters.length===0) return '<div class="empty-state"><div class="glyph">'+ic('book')+'</div><h3>Belum ada isi</h3><p>Volume ini belum punya bab. Impor cadangan yang lebih lengkap untuk menambahkannya.</p></div>';
+    return '<div class="chapter-section-title"><h2>Daftar bab</h2><div class="cs-actions">'+
+      (v.chapters.length>4 ? '<button class="btn-text" data-action="toggle-sort">'+ic('sort')+(state.chSort==="desc" ? "Terbaru" : "Terlama")+'</button>' : '')+
+      '</div></div><div class="chapter-list">'+chapterRowsHtml(n, v)+'</div>';
+  }
+
+  function volumeSectionHtml(n){
+    if(n.volumes.length===0) return '<div class="empty-state"><div class="glyph">'+ic('book')+'</div><h3>Belum ada isi</h3><p>Novel ini belum punya volume. Impor cadangan yang lebih lengkap untuk menambahkannya.</p></div>';
+    return '<div class="chapter-section-title"><h2>Daftar volume</h2></div><div class="shelf grid">'+
+      n.volumes.map(function(v){ return volumeCardHtml(n, v); }).join('')+'</div>';
+  }
+
+  function progressHtml(prog){
+    return prog ? '<div class="progress-mini"><div class="bar"><div class="fill" style="width:'+prog.pct+'%"></div></div><span>'+escapeHtml(prog.label)+'</span></div>' : '';
+  }
+
+  function readButtonHtml(n, vol, ch, resumed){
+    return '<div class="header-actions"><button class="btn-primary" data-action="open-chapter" data-novel="'+n.id+'" data-volume="'+vol.id+'" data-id="'+ch.id+'">'+
+      ic('play')+(resumed ? 'Lanjutkan' : 'Mulai membaca')+'</button></div>';
+  }
+
+  function novelHeaderHtml(n){
+    var first = null;
+    for(var i=0;i<n.volumes.length && !first;i++) if(n.volumes[i].chapters.length) first = {vol:n.volumes[i], ch:n.volumes[i].chapters[0]};
+    var last = locateChapter(n, n.lastReadChapterId), start = last || first;
+    return '<div class="novel-header"><div class="nh-top">'+coverHtml(n, "big")+
+      '<div><h1>'+escapeHtml(n.title)+'</h1><p class="author">oleh '+escapeHtml(n.author)+', '+n.volumes.length+' volume, '+allChapters(n).length+' bab, '+novelWords(n).toLocaleString("id-ID")+' kata</p></div></div>'+
+      (n.synopsis ? '<p class="synopsis" data-action="toggle-syn">'+escapeHtml(n.synopsis)+'</p>' : '')+
+      progressHtml(readingProgress(n))+
+      (start ? readButtonHtml(n, start.vol, start.ch, !!last) : '')+'</div>';
+  }
+
+  function volumeHeaderHtml(n, v){
+    var l = locateChapter(n, n.lastReadChapterId), last = (l && l.vol.id===v.id) ? l.ch : null;
+    var start = last || v.chapters[0];
+    return '<div class="novel-header"><div class="nh-top">'+volCoverHtml(v, "big")+
+      '<div><h1>'+escapeHtml(v.title)+'</h1><p class="author">'+escapeHtml(n.title)+', '+v.chapters.length+' bab, '+volWords(v).toLocaleString("id-ID")+' kata</p></div></div>'+
+      progressHtml(volProgress(n, v))+
+      (start ? readButtonHtml(n, v, start, !!last) : '')+'</div>';
+  }
+
+  function viewNovelDetail(){
+    var n = findNovel(state.currentNovelId);
+    if(!n) return viewLibrary();
+    return '<div class="topbar"><button class="back" data-action="go-library" aria-label="Kembali">'+ic('back')+'</button>'+modeDotsHtml()+'</div>'+
+      novelHeaderHtml(n)+volumeSectionHtml(n);
+  }
+
+  function viewVolumeDetail(){
+    var n = findNovel(state.currentNovelId), v = findVol(n, state.currentVolumeId);
+    if(!v) return n ? viewNovelDetail() : viewLibrary();
+    return '<div class="topbar"><button class="back" data-action="open-novel" data-id="'+n.id+'" aria-label="Kembali">'+ic('back')+'</button>'+modeDotsHtml()+'</div>'+
+      volumeHeaderHtml(n, v)+chapterSectionHtml(n, v);
+  }
+
+  // ---------------- impor cadangan ----------------
+  function importData(file){
+    var reader = new FileReader();
+    function invalid(msg){ askConfirm(msg || "File ini bukan file cadangan yang valid.", closeConfirm, "Oke"); }
+    reader.onload = function(){
+      var incoming;
+      try{
+        var parsed = JSON.parse(reader.result);
+        incoming = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.novels) ? parsed.novels : null);
+        if(!incoming) return invalid();
+        incoming = migrateNovels(incoming);
+      }catch(e){ return invalid(); }
+      if(!incoming.length) return invalid("File ini tidak berisi novel.");
+      askConfirm("Impor "+incoming.length+" novel dari file ini? Novel dengan id yang sama akan diperbarui, progres bacamu tetap dipertahankan.", function(){
+        var byId = {};
+        state.novels.forEach(function(n){ byId[n.id] = n; });
+        incoming.forEach(function(n){
+          var old = byId[n.id];
+          if(old){
+            var pos = {};
+            allChapters(old).forEach(function(c){ pos[c.id] = c.scrollPos; });
+            allChapters(n).forEach(function(c){ if(pos[c.id]) c.scrollPos = pos[c.id]; });
+            if(old.lastReadChapterId && locateChapter(n, old.lastReadChapterId)){
+              n.lastReadChapterId = old.lastReadChapterId; n.lastReadAt = old.lastReadAt;
+            }
+          }
+          byId[n.id] = n;
+        });
+        state.novels = Object.keys(byId).map(function(k){ return byId[k]; }).sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); });
+        saveNovels();
+        closeConfirm();
+        goto("library");
+        toast(incoming.length+" novel diimpor");
+      }, "Impor");
+    };
+    reader.onerror = function(){ toast("File tidak bisa dibaca"); };
+    reader.readAsText(file);
+  }
+
+  function deleteNovel(id){
+    state.novels = state.novels.filter(function(n){ return n.id!==id; });
+    saveNovels();
+  }
+
+  function applyPrefs(){ flushScrollPosition(); savePrefs(); render(); }
+  function setDrawer(open){ var d = document.getElementById("drawerRoot"); if(d) d.classList.toggle("open", open); }
+
+  function handleAction(action, el){
+    var p = state.readerPrefs;
+    switch(action){
+      case "go-library": return goto("library");
+      case "open-novel": return goto("novelDetail", {currentNovelId: el.dataset.id, currentVolumeId: null});
+      case "open-volume": return goto("volumeDetail", {currentNovelId: el.dataset.novel, currentVolumeId: el.dataset.id});
+      case "open-chapter": return goto("reader", {currentNovelId: el.dataset.novel, currentVolumeId: el.dataset.volume, currentChapterId: el.dataset.id});
+      case "prev-chapter": return navChapter(-1);
+      case "next-chapter": return navChapter(1);
+      case "toggle-syn": return el.classList.toggle("open");
+      case "toggle-sort": state.chSort = state.chSort==="desc" ? "asc" : "desc"; return render();
+      case "set-font": p.font = el.dataset.v==="sans" ? "sans" : "serif"; return applyPrefs();
+      case "set-lh": p.lh = parseFloat(el.dataset.v); return applyPrefs();
+      case "font-inc": p.fontSize = Math.min(24, p.fontSize+1); return applyPrefs();
+      case "font-dec": p.fontSize = Math.max(13, p.fontSize-1); return applyPrefs();
+      case "set-theme": if(THEMES.indexOf(el.dataset.theme)>-1){ p.theme = el.dataset.theme; applyPrefs(); } return;
+      case "toggle-settings":
+        state.settingsOpen = !state.settingsOpen;
+        var se = app.querySelector(".reader-settings");
+        if(se) se.classList.toggle("open", state.settingsOpen);
+        return;
+      case "open-drawer": return setDrawer(true);
+      case "close-drawer": return setDrawer(false);
+      case "set-skin":
+        p.skin = el.dataset.v; savePrefs(); applySkin();
+        var sl = document.getElementById("skinList");
+        if(sl) sl.innerHTML = skinListHtml();
+        return;
+      case "trigger-import":
+        var fi = app.querySelector("#importFile");
+        if(fi) fi.click();
+        return;
+      case "delete-novel":
+        var dn = findNovel(el.dataset.id);
+        if(!dn) return;
+        var dnId = dn.id;
+        return askConfirm('Hapus novel "'+dn.title+'" beserta semua volume dan babnya? Tindakan ini tidak bisa dibatalkan.', function(){
+          deleteNovel(dnId);
+          closeConfirm();
+          goto("library", {currentNovelId:null, currentVolumeId:null, currentChapterId:null});
+          toast("Novel dihapus");
+        }, "Hapus");
+      case "cancel-confirm": return closeConfirm();
+      case "do-confirm": if(state.confirmDialog && state.confirmDialog.onConfirm) state.confirmDialog.onConfirm(); return;
+      case "reload": return location.reload();
+    }
+  }
+
+  function viewReader(){
+    var n = findNovel(state.currentNovelId), vol = findVol(n, state.currentVolumeId);
+    if(!vol) return n ? viewNovelDetail() : viewLibrary();
+    var idx = vol.chapters.findIndex(function(c){ return c.id===state.currentChapterId; });
+    var c = vol.chapters[idx];
+    if(!c) return viewVolumeDetail();
+    var bodyHtml = c.content.split(/\n+/).map(function(p){ return p.trim(); }).filter(Boolean).map(function(p){ return '<p>'+escapeHtml(p)+'</p>'; }).join('');
+    var rp = state.readerPrefs, fs = rp.fontSize, theme = rp.theme, ff = rp.font||"serif", lh = rp.lh||1.85;
+    function seg(action, cur, opts){
+      return opts.map(function(o){ return '<button class="'+(String(cur)===String(o[0]) ? 'on' : '')+'" data-action="'+action+'" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join('');
+    }
+    return '<div class="reader-shell theme-'+theme+'">'+
+      '<div class="reader-top"><button data-action="open-volume" data-novel="'+n.id+'" data-id="'+vol.id+'" aria-label="Kembali ke daftar bab">'+ic('back')+'</button>'+
+        '<span class="rtitle"><small>'+escapeHtml(n.title)+', '+escapeHtml(vol.title)+', ± '+readTime(c.content)+' mnt baca</small>'+escapeHtml(c.title)+'</span>'+
+        '<button class="aa" data-action="toggle-settings" aria-label="Tampilan teks">Aa</button>'+
+        '<div class="rprog"><i id="readProg"></i></div></div>'+
+      '<div class="reader-settings'+(state.settingsOpen ? ' open' : '')+'">'+
+        '<div class="set-row"><div class="font-ctrl"><button data-action="font-dec" aria-label="Perkecil">A−</button><span>'+fs+'</span><button data-action="font-inc" aria-label="Perbesar">A+</button></div>'+
+          '<div class="seg">'+seg('set-font', ff, [['serif','Serif'],['sans','Sans']])+'</div></div>'+
+        '<div class="set-row"><div class="seg">'+seg('set-lh', lh, [[1.6,'Rapat'],[1.85,'Normal'],[2.1,'Lega']])+'</div>'+
+          '<div class="theme-ctrl">'+
+            '<button class="t-light'+(theme==="light"?" active":"")+'" data-action="set-theme" data-theme="light" aria-label="Tema terang"></button>'+
+            '<button class="t-sepia'+(theme==="sepia"?" active":"")+'" data-action="set-theme" data-theme="sepia" aria-label="Tema sepia"></button>'+
+            '<button class="t-dark'+(theme==="dark"?" active":"")+'" data-action="set-theme" data-theme="dark" aria-label="Tema gelap"></button>'+
+          '</div></div>'+
+      '</div>'+
+      '<div class="reader-content'+(ff==="sans" ? ' ff-sans' : '')+'" style="font-size:'+fs+'px;line-height:'+lh+';"><h2>'+escapeHtml(c.title)+'</h2>'+bodyHtml+'</div>'+
+      '<div class="reader-nav">'+
+        '<button data-action="prev-chapter" '+(!adjacent(n,vol,idx,-1) ? 'disabled' : '')+'>'+ic('left')+'<span>Sebelumnya</span></button>'+
+        '<span class="nav-pos">'+(idx+1)+' / '+vol.chapters.length+'</span>'+
+        '<button class="primary-nav" data-action="next-chapter" '+(!adjacent(n,vol,idx,1) ? 'disabled' : '')+'><span>Berikutnya</span>'+ic('right')+'</button>'+
+      '</div>'+
+    '</div>';
+  }
+
+  function confirmModalHtml(){
+    if(!state.confirmDialog) return '';
+    return '<div class="modal-overlay"><div class="modal-box">'+
+      '<p>'+escapeHtml(state.confirmDialog.message)+'</p>'+
+      '<div class="modal-actions">'+
+        '<button class="cancel" data-action="cancel-confirm">Batal</button>'+
+        '<button class="confirm" data-action="do-confirm">'+escapeHtml(state.confirmDialog.label||"Hapus")+'</button>'+
+      '</div>'+
+    '</div></div>';
+  }
+
+  function render(){
+    try{ renderView(); }
+    catch(e){
+      console.error(e);
+      app.className = "";
+      app.innerHTML = '<div class="empty-state"><h3>Terjadi kesalahan</h3><p>Tampilan gagal dimuat. Data novelmu tetap aman.</p>'+
+        '<button class="btn-primary" data-action="reload" style="max-width:220px;margin:0 auto;">Muat ulang</button></div>';
+      storageSet("session-state", "{}");
+    }
+  }
+
+  function renderView(){
+    if(!state.loaded){
+      app.innerHTML = '<div style="padding:60px 20px;text-align:center;color:var(--text2);font-family:var(--display);">Memuat pustaka…</div>';
+      return;
+    }
+    var html = "";
+    switch(state.view){
+      case "novelDetail": html = viewNovelDetail(); break;
+      case "volumeDetail": html = viewVolumeDetail(); break;
+      case "reader": html = viewReader(); break;
+      default: html = viewLibrary();
+    }
+    html += confirmModalHtml();
+    if(DRAWER_VIEWS.indexOf(state.view)>-1) html += drawerHtml();
+    app.innerHTML = html;
+    app.className = state.view==="reader" ? "is-reader" : "";
+    if(!state.deferBody) syncBody();
+    updateReadProgress();
+
+    if(state.view==="reader"){
+      restoreScrollPosition();
+    }
+  }
+
+  function restoreScrollPosition(){
+    var loc = locateChapter(findNovel(state.currentNovelId), state.currentChapterId);
+    var c = loc && loc.ch;
+    if(!c || !c.scrollPos) return;
+    restoringScroll = true;
+    function go(){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if(max>0) window.scrollTo(0, c.scrollPos * max);
+    }
+    go();
+    setTimeout(function(){ go(); setTimeout(function(){ restoringScroll = false; }, 150); }, 30);
+  }
+
+  function flushScrollPosition(){
+    if(state.view!=="reader") return;
+    var loc = locateChapter(findNovel(state.currentNovelId), state.currentChapterId);
+    if(!loc) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max>0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if(Math.abs(p-(loc.ch.scrollPos||0))<0.002) return;
+    loc.ch.scrollPos = p;
+    saveNovels();
+  }
+
+  window.addEventListener("scroll", function(){
+    if(state.view!=="reader" || restoringScroll) return;
+    if(scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(flushScrollPosition, 400);
+  }, {passive:true});
+
+  function updateReadProgress(){
+    var el = document.getElementById("readProg");
+    if(!el) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    el.style.width = (max>0 ? Math.min(100, Math.max(0, window.scrollY/max*100)) : 0) + "%";
+  }
+  window.addEventListener("scroll", updateReadProgress, {passive:true});
+  var lastY = 0;
+  window.addEventListener("scroll", function(){
+    if(state.view!=="reader") return;
+    var sh = document.querySelector(".reader-shell");
+    if(!sh) return;
+    var y = window.scrollY, d = y - lastY;
+    if(Math.abs(d)<10) return;
+    var atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 80;
+    sh.classList.toggle("hide-ui", d>0 && y>120 && !atEnd);
+    lastY = y;
+  }, {passive:true});
+  document.addEventListener("click", function(e){
+    if(state.view!=="reader" || !e.target.closest || !e.target.closest(".reader-content")) return;
+    if(String(window.getSelection ? window.getSelection() : "").length) return;
+    var sh = document.querySelector(".reader-shell");
+    if(sh) sh.classList.toggle("hide-ui");
+  });
+  document.addEventListener("keydown", function(e){
+    if(state.view!=="reader" || e.altKey || e.ctrlKey || e.metaKey) return;
+    if(e.target.closest && e.target.closest("input,textarea")) return;
+    if(e.key==="ArrowRight") navChapter(1); else if(e.key==="ArrowLeft") navChapter(-1);
+  });
+  function flushAll(){ flushScrollPosition(); if(saveTimer) writeNovels(); }
+  window.addEventListener("pagehide", flushAll);
+  window.addEventListener("beforeunload", flushAll);
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) flushAll(); });
+
+  // satu pendengar untuk seluruh aplikasi (tidak perlu pasang ulang tiap render)
+  app.addEventListener("click", function(ev){
+    var t = ev.target;
+    if(t.classList && t.classList.contains("modal-overlay")){ closeConfirm(); return; }
+    var el = t.closest ? t.closest("[data-action]") : null;
+    if(!el) return;
+    ev.stopPropagation();
+    handleAction(el.getAttribute("data-action"), el);
+  });
+  app.addEventListener("input", function(ev){
+    if(ev.target.id==="searchInput"){ state.search = ev.target.value; renderShelfOnly(); }
+  });
+  app.addEventListener("change", function(ev){
+    var t = ev.target;
+    if(t.id!=="importFile" || !t.files || !t.files[0]) return;
+    var f = t.files[0];
+    t.value = "";
+    importData(f);
+  });
+
+  loadData();
+})();
+</script>
+</body>
+</html>
